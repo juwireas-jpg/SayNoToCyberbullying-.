@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think Before You Type | Cyberbullying & Social Media</title>
+<style>/* fonts loaded locally */</style>
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --blue: #1a3a5c;
+    --accent: #e63946;
+    --gold: #f4a261;
+    --teal: #2ec4b6;
+    --light: #f1faee;
+    --white: #ffffff;
+    --grey: #8d99ae;
+    --card-bg: #132233;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--navy);
+    color: var(--light);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--teal);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(46,196,182,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 80% at 80% 80%, rgba(230,57,70,0.06) 0%, transparent 60%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--grey);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+
+  .hero-meta {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .hero-tag {
+    background: rgba(46,196,182,0.1);
+    border: 1px solid rgba(46,196,182,0.25);
+    color: var(--teal);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--grey); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--grey), transparent);
+    animation: pulse 2s infinite;
+  }
+
+  /* ── OUTCOMES BANNER ── */
+  .outcomes-section {
+    padding: 5rem 2rem;
+    background: var(--card-bg);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .section-label {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .outcome-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .outcome-card:hover {
+    border-color: rgba(46,196,182,0.3);
+    transform: translateY(-3px);
+  }
+
+  .outcome-num {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--teal);
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .outcome-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .outcome-card p { font-size: 0.88rem; color: var(--grey); }
+
+  /* ── MAIN CONTENT SECTIONS ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  section { padding: 6rem 2rem; }
+
+  /* ── VIDEO ── */
+  .video-section { background: var(--navy); }
+
+  .video-wrapper {
+    width: 100%;
+  }
+
+  .video-embed {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    border: 2px solid rgba(46,196,182,0.2);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    cursor: pointer;
+  }
+
+  .video-embed iframe {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  .video-placeholder {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+                url('https://img.youtube.com/vi/xjPbAUr5afQ/maxresdefault.jpg') center/cover no-repeat;
+    color: var(--grey);
+    gap: 1rem;
+  }
+
+  .video-placeholder .play-icon {
+    width: 72px; height: 72px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    animation: pulse-ring 2s infinite;
+  }
+
+  .video-placeholder .play-icon:hover { transform: scale(1.1); background: #c1121f; }
+
+  .video-note {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--grey);
+    font-size: 0.88rem;
+    font-style: italic;
+  }
+
+  /* ── RESOURCES ── */
+  .resources-section { background: var(--card-bg); }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .resource-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .resource-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .resource-card:hover::before { transform: scaleX(1); }
+  .resource-card:hover { border-color: rgba(46,196,182,0.2); transform: translateY(-4px); }
+
+  .resource-type {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .resource-card h3 {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .resource-card p { font-size: 0.87rem; color: var(--grey); margin-bottom: 1.25rem; }
+
+  .resource-link {
+    font-size: 0.82rem;
+    color: var(--teal);
+    font-weight: 600;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  /* ── ACTIVITY ── */
+  .activity-section { background: var(--navy); }
+
+  /* ── SORT ACTIVITY ── */
+  .sort-intro { color: var(--grey); font-size:0.9rem; margin-bottom:2rem; text-align:center; }
+  .sort-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .sort-column {
+    background: rgba(255,255,255,0.04);
+    border: 2px dashed rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 1.2rem;
+    min-height: 260px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .sort-column.drag-over {
+    border-color: var(--teal);
+    background: rgba(46,196,182,0.07);
+  }
+  .sort-column-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    text-align: center;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+  }
+  .sort-column-title.always { background: rgba(230,57,70,0.18); color: #ff6b6b; }
+  .sort-column-title.sometimes { background: rgba(255,180,0,0.15); color: #ffc107; }
+  .sort-column-title.never { background: rgba(46,196,182,0.15); color: var(--teal); }
+  .sort-cards { display: flex; flex-direction: column; gap: 0.7rem; min-height: 60px; }
+  .sort-card {
+    background: var(--card-bg);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.83rem;
+    color: var(--white);
+    cursor: grab;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    user-select: none;
+    line-height: 1.45;
+  }
+  .sort-card:active { cursor: grabbing; }
+  .sort-card.dragging { opacity: 0.4; transform: scale(0.97); }
+  .sort-card.correct-card { border-color: var(--teal); background: rgba(46,196,182,0.1); }
+  .sort-card.wrong-card { border-color: #ff6b6b; background: rgba(230,57,70,0.1); }
+  .sort-card.revealed { cursor: default; }
+  .sort-bank {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 14px;
+    border: 2px dashed rgba(255,255,255,0.08);
+    min-height: 80px;
+  }
+  .sort-bank .sort-card { width: auto; }
+  .sort-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .sort-check-btn {
+    background: var(--teal); color: #000; border: none;
+    padding: 0.8rem 2rem; border-radius: 8px; font-weight: 700;
+    font-size: 0.95rem; cursor: pointer; transition: opacity 0.2s;
+  }
+  .sort-check-btn:hover { opacity: 0.85; }
+  .sort-reset-btn {
+    background: transparent; color: var(--grey);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    padding: 0.8rem 2rem; border-radius: 8px; font-weight: 600;
+    font-size: 0.95rem; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+  }
+  .sort-reset-btn:hover { border-color: var(--white); color: var(--white); }
+  .sort-result-banner {
+    margin-top: 2rem; padding: 1.2rem 1.5rem;
+    border-radius: 12px; font-size: 0.9rem; line-height: 1.6;
+    display: none;
+  }
+  .sort-result-banner.show { display: block; animation: fadeUp 0.3s forwards; }
+  .sort-result-banner.great { background: rgba(46,196,182,0.12); border: 1.5px solid var(--teal); color: var(--teal); }
+  .sort-result-banner.okay { background: rgba(255,180,0,0.1); border: 1.5px solid #ffc107; color: #ffc107; }
+  .sort-result-banner.low { background: rgba(230,57,70,0.1); border: 1.5px solid #ff6b6b; color: #ff6b6b; }
+  .sort-card-feedback {
+    font-size: 0.75rem; margin-top: 0.4rem; display: none;
+    line-height: 1.4; opacity: 0.9;
+  }
+  .sort-card.correct-card .sort-card-feedback,
+  .sort-card.wrong-card .sort-card-feedback { display: block; }
+  @media (max-width: 768px) {
+    .sort-board { grid-template-columns: 1fr; }
+  }
+
+  .quiz-section { background: var(--card-bg); }
+
+  .quiz-container { max-width: 760px; margin: 0 auto; }
+
+  .quiz-header-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  .quiz-q-count {
+    font-size: 0.82rem;
+    color: var(--grey);
+    font-weight: 500;
+  }
+
+  .quiz-score-live {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .quiz-question-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+
+  .quiz-q-num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .quiz-question-card h3 {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.75rem;
+    line-height: 1.4;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 0.9rem 1.25rem;
+    color: var(--light);
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    background: rgba(46,196,182,0.08);
+    border-color: rgba(46,196,182,0.4);
+  }
+
+  .quiz-opt.correct { background: rgba(46,196,182,0.15); border-color: var(--teal); color: var(--teal); }
+  .quiz-opt.wrong { background: rgba(230,57,70,0.12); border-color: var(--accent); color: #ff6b6b; }
+
+  .opt-letter {
+    width: 26px; height: 26px; min-width: 26px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .quiz-explanation {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: var(--grey);
+    display: none;
+    line-height: 1.6;
+  }
+
+  .quiz-explanation.show { display: block; animation: fadeUp 0.3s forwards; }
+
+  .quiz-next {
+    margin-top: 1.5rem;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    transition: all 0.2s;
+  }
+
+  .quiz-next:hover { background: #c1121f; }
+  .quiz-next.show { display: inline-block; }
+
+  .quiz-results {
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .quiz-results h3 {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+
+  .quiz-results .grade {
+    font-size: 4rem;
+    font-weight: 800;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .quiz-results p { color: var(--grey); margin-bottom: 2rem; }
+
+  .quiz-retake {
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    padding: 0.75rem 2rem;
+    border-radius: 10px;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .quiz-retake:hover { background: var(--accent); color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #08111c;
+    border-top: 2px solid rgba(46,196,182,0.15);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-col-title {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 1.1rem;
+  }
+  .footer-brand-name {
+    font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800;
+    color: var(--white); margin-bottom: 0.6rem; letter-spacing: -0.02em;
+  }
+  .footer-brand-desc { color: var(--grey); font-size: 0.82rem; line-height: 1.8; }
+  .footer-ext-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-ext-links a {
+    color: var(--grey); text-decoration: none; font-size: 0.84rem;
+    display: flex; align-items: flex-start; gap: 0.45rem; transition: color 0.2s;
+  }
+  .footer-ext-links a::before { content: '↗'; font-size: 0.72rem; color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+  .footer-ext-links a:hover { color: var(--teal); }
+  .footer-nav-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-nav-links a { color: var(--grey); text-decoration: none; font-size: 0.84rem; transition: color 0.2s; }
+  .footer-nav-links a:hover { color: var(--white); }
+  .footer-bottom-bar {
+    max-width: 1100px; margin: 2rem auto 0;
+    display: flex; align-items: center; justify-content: space-between;
+    color: rgba(255,255,255,0.22); font-size: 0.76rem;
+  }
+  @media (max-width: 768px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom-bar { flex-direction: column; gap: 0.4rem; text-align: center; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(230,57,70,0.4); }
+    70% { box-shadow: 0 0 0 20px rgba(230,57,70,0); }
+    100% { box-shadow: 0 0 0 0 rgba(230,57,70,0); }
+  }
+
+  /* ── UTILITIES ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Think Before You Type</div>
+  <ul class="nav-links">
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#activity">Activity</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div style="position:relative;z-index:1;max-width:800px;margin:0 auto;">
+    <p class="hero-eyebrow">Digital Lesson | Secondary Students</p>
+    <h1>Think Before<br>You <span>Type</span></h1>
+    <p class="hero-sub">Understanding cyberbullying on social media — what it is, why it happens, and how we can create safer digital spaces together.</p>
+    <div class="hero-meta">
+      <span class="hero-tag">🎯 Secondary Students</span>
+      <span class="hero-tag">💬 Cyberbullying via Social Media</span>
+      <span class="hero-tag">⏱ ~30 min lesson</span>
+      <span class="hero-tag">🔓 Publicly Accessible</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section class="outcomes-section" id="outcomes">
+  <div class="container">
+    <p class="section-label">Learning Outcomes</p>
+    <h2 class="section-title">By the end of this lesson, you will be able to:</h2>
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">01</div>
+        <h3>Define Cyberbullying</h3>
+        <p>Identify and define cyberbullying in the context of social media, distinguishing it from other forms of online conflict.</p>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">02</div>
+        <h3>Recognise the Forms</h3>
+        <p>Recognise different forms of cyberbullying including harassment, exclusion, impersonation, doxxing, and public shaming.</p>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">03</div>
+        <h3>Evaluate the Impact</h3>
+        <p>Evaluate the psychological, emotional, and social impact of cyberbullying on victims, bystanders, and the broader community.</p>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">04</div>
+        <h3>Apply Safe Strategies</h3>
+        <p>Apply evidence-based strategies for responding safely and ethically to cyberbullying situations — whether as a target or bystander.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section" id="video">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <p class="section-label">Lesson Video</p>
+        <h2 class="section-title">Watch: What Is Cyberbullying?</h2>
+        <p style="color:var(--grey);margin-bottom:1.5rem;">In this short video, your teacher introduces the core concepts of cyberbullying on social media — what it looks like, why it happens, and what you can do about it. Watch before completing the activity and quiz below.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;">
+          <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;color:var(--grey);"><span style="color:var(--teal);">✓</span> Under 3 minutes</li>
+          <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;color:var(--grey);"><span style="color:var(--teal);">✓</span> Real-world examples</li>
+          <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;color:var(--grey);"><span style="color:var(--teal);">✓</span> Practical advice for secondary students</li>
+        </ul>
+      </div>
+      <div class="video-wrapper">
+        <div class="video-embed" id="videoEmbed">
+          <div class="video-placeholder" id="videoThumb" onclick="openVideoModal()" role="button" aria-label="Play video" tabindex="0" onkeydown="if(event.key==='Enter')openVideoModal()">
+            <div class="play-icon">▶</div>
+            <p style="font-size:0.9rem;color:rgba(255,255,255,0.9);margin:0;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,0.6);">Click to watch</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources-section" id="resources">
+  <div class="container">
+    <p class="section-label">Curated Resources</p>
+    <h2 class="section-title">Explore Further</h2>
+    <p style="color:var(--grey);margin-bottom:2.5rem;max-width:600px;">These carefully selected resources will deepen your understanding of cyberbullying. Each one is appropriate for secondary students and directly connected to our lesson outcomes.</p>
+    <div class="resources-grid">
+      <a class="resource-card" href="https://www.esafety.gov.au/young-people" target="_blank" rel="noopener noreferrer">
+        <div class="resource-type">🌐 Website / Government</div>
+        <h3>eSafety Commissioner — Young People</h3>
+        <p>Australia's official online safety authority provides clear, up-to-date guidance on cyberbullying, digital rights, and how to report harmful content.</p>
+        <span class="resource-link">Visit Resource →</span>
+      </a>
+      <a class="resource-card" href="https://www.youtube.com/watch?v=3x8BwbGPo1U" target="_blank" rel="noopener noreferrer">
+        <div class="resource-type">🎬 Video</div>
+        <h3>Cyberbullying: The Consequences — A Digital Citizenship Story</h3>
+        <p>A powerful short film following a teenager experiencing cyberbullying, exploring the real psychological toll it takes and what bystanders and targets can do. Produced by ClickView for secondary students.</p>
+        <span class="resource-link">Watch on YouTube →</span>
+      </a>
+      <a class="resource-card" href="https://www.stopbullying.gov/cyberbullying/what-is-it" target="_blank" rel="noopener noreferrer">
+        <div class="resource-type">📄 Article</div>
+        <h3>StopBullying.gov — What Is Cyberbullying?</h3>
+        <p>A comprehensive overview of cyberbullying definitions, statistics, and reporting mechanisms from the United States government's dedicated anti-bullying resource.</p>
+        <span class="resource-link">Read Article →</span>
+      </a>
+      <a class="resource-card" href="https://www.kidshelpline.com.au/teens/issues/cyberbullying" target="_blank" rel="noopener noreferrer">
+        <div class="resource-type">💬 Interactive Tool</div>
+        <h3>Kids Helpline — Cyberbullying Support for Teens</h3>
+        <p>A student-friendly interactive guide from Kids Helpline offering real advice, coping strategies, and direct pathways to getting help if you are being cyberbullied.</p>
+        <span class="resource-link">Explore Resource →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITY: SCENARIO DECISION-MAKING -->
+<section class="activity-section" id="activity">
+  <div class="container">
+    <p class="section-label">Interactive Activity</p>
+    <h2 class="section-title">Sort It Out</h2>
+    <p class="scenario-intro">Drag each statement into the correct category. Is it always cyberbullying, never cyberbullying, or does it depend on the situation? Once you have sorted all the statements, check your results.</p>
+    <div id="sortActivity"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <p class="section-label">Knowledge Quiz</p>
+    <h2 class="section-title">Test Your Understanding</h2>
+    <p style="color:var(--grey);margin-bottom:2.5rem;max-width:600px;">Answer all 8 multiple-choice questions based on what you have learned from the video and resources. Choose the best answer for each question.</p>
+    <div class="quiz-container" id="quizApp">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+
+    <!-- Col 1: Brand -->
+    <div>
+      <div class="footer-col-title">About This Lesson</div>
+      <div class="footer-brand-name">Think Before You Type</div>
+      <p class="footer-brand-desc">
+        An online lesson on cyberbullying via social media.<br>
+        Designed for Secondary Students (Years 7–10).<br>
+        Aligned with the SIDE WA curriculum.
+      </p>
+    </div>
+
+    <!-- Col 2: External Links -->
+    <div>
+      <div class="footer-col-title">External Links</div>
+      <ul class="footer-ext-links">
+        <li><a href="https://www.esafety.gov.au/young-people" target="_blank" rel="noopener noreferrer">eSafety Commissioner (2023)</a></li>
+        <li><a href="https://www.kidshelpline.com.au/teens/issues/cyberbullying" target="_blank" rel="noopener noreferrer">Kids Helpline (2023)</a></li>
+        <li><a href="https://www.stopbullying.gov/cyberbullying/what-is-it" target="_blank" rel="noopener noreferrer">StopBullying.gov (2023)</a></li>
+        <li><a href="https://udlguidelines.cast.org" target="_blank" rel="noopener noreferrer">CAST UDL Guidelines (2024)</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Page Navigation -->
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-nav-links">
+        <li><a href="#outcomes">Learning Outcomes</a></li>
+        <li><a href="#video">Lesson Video</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#activity">Activity</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="footer-bottom-bar">
+    <span>Teaching and Learning in the Digital World</span>
+    <span>© 2024</span>
+  </div>
+</footer>
+
+<script>
+// ── SCENARIO ACTIVITY DATA ──
+// ── SORT ACTIVITY ──
+const sortItems = [
+  { id: 1, text: "Sending one angry message to a friend after an argument", correct: "sometimes", feedback: "One message sent in anger is not necessarily cyberbullying. Cyberbullying requires repeated, intentional behaviour. Context matters." },
+  { id: 2, text: "Creating a fake account to impersonate a classmate and post embarrassing content", correct: "always", feedback: "Impersonation to damage someone's reputation is always a form of cyberbullying. It is also potentially illegal." },
+  { id: 3, text: "Commenting 'I disagree with your opinion' on someone's public post", correct: "never", feedback: "Respectful disagreement is a normal part of online discussion. This is not cyberbullying." },
+  { id: 4, text: "Repeatedly sending threatening messages to someone who has asked you to stop", correct: "always", feedback: "Repeated, intentional harmful messages after being told to stop clearly meet the definition of cyberbullying." },
+  { id: 5, text: "Sharing a meme that mocks a specific student at your school by name", correct: "always", feedback: "Targeting a named individual with humiliating content is cyberbullying, regardless of whether it is framed as a joke." },
+  { id: 6, text: "Leaving someone out of a group chat", correct: "sometimes", feedback: "Exclusion can be cyberbullying when it is deliberate, repeated, and intended to harm. Not every group chat needs to include everyone." },
+  { id: 7, text: "Reporting a post that violates platform community guidelines", correct: "never", feedback: "Using platform reporting tools as intended is responsible digital citizenship, not bullying." },
+  { id: 8, text: "Posting someone's home address publicly without their consent", correct: "always", feedback: "Sharing someone's private information without consent (doxxing) is always harmful and can put the victim at serious risk." },
+  { id: 9, text: "Liking a post that mocks a classmate", correct: "sometimes", feedback: "Engaging with harmful content signals approval and can amplify its reach. Whether it constitutes cyberbullying depends on intent and pattern, but it is still harmful bystander behaviour." },
+  { id: 10, text: "Blocking someone who makes you feel uncomfortable online", correct: "never", feedback: "Blocking is a self-protection tool. Using it does not constitute bullying." }
+];
+
+const columns = [
+  { id: "always", label: "Always Cyberbullying", cls: "always" },
+  { id: "sometimes", label: "It Depends", cls: "sometimes" },
+  { id: "never", label: "Never Cyberbullying", cls: "never" }
+];
+
+let placed = {}; // itemId -> columnId
+let revealed = false;
+
+function initSort() {
+  revealed = false;
+  placed = {};
+  const shuffled = [...sortItems].sort(() => Math.random() - 0.5);
+
+  document.getElementById('sortActivity').innerHTML = `
+    <div class="sort-bank" id="sortBank">
+      ${shuffled.map(item => `
+        <div class="sort-card" id="card-${item.id}" draggable="true"
+          ondragstart="onDragStart(event, ${item.id})"
+          ontouchstart="onTouchStart(event, ${item.id})"
+          ontouchmove="onTouchMove(event)"
+          ontouchend="onTouchEnd(event)">
+          ${item.text}
+          <div class="sort-card-feedback" id="fb-${item.id}"></div>
+        </div>`).join('')}
+    </div>
+    <div class="sort-board">
+      ${columns.map(col => `
+        <div class="sort-column" id="col-${col.id}"
+          ondragover="onDragOver(event)" ondrop="onDrop(event, '${col.id}')"
+          ondragleave="onDragLeave(event)">
+          <div class="sort-column-title ${col.cls}">${col.label}</div>
+          <div class="sort-cards" id="cards-${col.id}"></div>
+        </div>`).join('')}
+    </div>
+    <div class="sort-actions">
+      <button class="sort-check-btn" onclick="checkSort()">Check My Answers</button>
+      <button class="sort-reset-btn" onclick="initSort()">Reset</button>
+    </div>
+    <div class="sort-result-banner" id="sortResult"></div>
+  `;
+}
+
+let dragId = null;
+let dragFrom = null;
+
+function onDragStart(e, id) {
+  dragId = id;
+  dragFrom = getCardLocation(id);
+  e.dataTransfer.effectAllowed = 'move';
+  setTimeout(() => document.getElementById('card-' + id).classList.add('dragging'), 0);
+}
+
+function onDragOver(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('drag-over');
+}
+
+function onDragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+
+function onDrop(e, colId) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (revealed) return;
+  moveCard(dragId, colId);
+  document.getElementById('card-' + dragId).classList.remove('dragging');
+}
+
+// Touch drag support
+let touchCard = null;
+let touchClone = null;
+
+function onTouchStart(e, id) {
+  if (revealed) return;
+  dragId = id;
+  dragFrom = getCardLocation(id);
+  const card = document.getElementById('card-' + id);
+  touchClone = card.cloneNode(true);
+  touchClone.style.cssText = 'position:fixed;opacity:0.85;pointer-events:none;z-index:9999;width:' + card.offsetWidth + 'px;border-radius:10px;padding:0.75rem 1rem;background:var(--card-bg);color:var(--white);font-size:0.83rem;';
+  document.body.appendChild(touchClone);
+  card.classList.add('dragging');
+}
+
+function onTouchMove(e) {
+  if (!touchClone) return;
+  e.preventDefault();
+  const t = e.touches[0];
+  touchClone.style.left = (t.clientX - touchClone.offsetWidth / 2) + 'px';
+  touchClone.style.top = (t.clientY - touchClone.offsetHeight / 2) + 'px';
+}
+
+function onTouchEnd(e) {
+  if (!touchClone) return;
+  const t = e.changedTouches[0];
+  touchClone.remove();
+  touchClone = null;
+  document.getElementById('card-' + dragId).classList.remove('dragging');
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  const col = el && el.closest('.sort-column');
+  if (col) {
+    const colId = col.id.replace('col-', '');
+    moveCard(dragId, colId);
+  }
+}
+
+function getCardLocation(id) {
+  return placed[id] || 'bank';
+}
+
+function moveCard(id, colId) {
+  placed[id] = colId;
+  const card = document.getElementById('card-' + id);
+  const target = document.getElementById('cards-' + colId);
+  target.appendChild(card);
+}
+
+function checkSort() {
+  if (Object.keys(placed).length < sortItems.length) {
+    alert('Please sort all statements before checking your answers.');
+    return;
+  }
+  revealed = true;
+  let correct = 0;
+  sortItems.forEach(item => {
+    const card = document.getElementById('card-' + item.id);
+    const fb = document.getElementById('fb-' + item.id);
+    card.setAttribute('draggable', 'false');
+    card.classList.add('revealed');
+    fb.textContent = item.feedback;
+    if (placed[item.id] === item.correct) {
+      correct++;
+      card.classList.add('correct-card');
+    } else {
+      card.classList.add('wrong-card');
+      fb.textContent = 'Correct category: ' + columns.find(c=>c.id===item.correct).label + '. ' + item.feedback;
+    }
+  });
+  const total = sortItems.length;
+  const banner = document.getElementById('sortResult');
+  banner.classList.add('show');
+  if (correct === total) {
+    banner.className = 'sort-result-banner show great';
+    banner.innerHTML = '<strong>Perfect score ' + correct + '/' + total + '!</strong> You have a strong understanding of what constitutes cyberbullying and when context changes the picture.';
+  } else if (correct >= 7) {
+    banner.className = 'sort-result-banner show okay';
+    banner.innerHTML = '<strong>' + correct + '/' + total + ' correct.</strong> Good effort. Review the statements marked in red and read the feedback to understand the distinctions.';
+  } else {
+    banner.className = 'sort-result-banner show low';
+    banner.innerHTML = '<strong>' + correct + '/' + total + ' correct.</strong> Cyberbullying can be tricky to define. Read the feedback on each card carefully and revisit the lesson resources before attempting the quiz.';
+  }
+}
+
+initSort();
+
+
+// ── QUIZ DATA ──
+const quizQuestions = [
+  {
+    q: "Which of the following BEST defines cyberbullying?",
+    options: [
+      "Accidentally sending a rude message once to someone online",
+      "Repeated, intentional harmful behaviour directed at a person through digital platforms",
+      "Disagreeing with someone's opinion on social media",
+      "Posting a negative review of a product or service"
+    ],
+    correct: 1,
+    explanation: "Cyberbullying is defined by repetition, intention, and the use of digital technology to harm. A single incident or a difference of opinion does not constitute cyberbullying."
+  },
+  {
+    q: "Which of the following is an example of impersonation as a form of cyberbullying?",
+    options: [
+      "Sending too many messages to a friend",
+      "Creating a fake social media account in someone else's name to post embarrassing content",
+      "Sharing your own personal opinions online",
+      "Playing an online multiplayer game aggressively"
+    ],
+    correct: 1,
+    explanation: "Impersonation involves creating fake accounts or pretending to be another person online to damage their reputation or relationships. This is a serious form of cyberbullying."
+  },
+  {
+    q: "What is a 'bystander' in the context of cyberbullying?",
+    options: [
+      "The person doing the bullying",
+      "A person who is being bullied",
+      "Someone who witnesses cyberbullying but is not directly involved",
+      "A school counsellor trained in conflict resolution"
+    ],
+    correct: 2,
+    explanation: "Bystanders are those who witness cyberbullying without being the direct target or perpetrator. Research consistently shows that bystanders who take action (upstanders) can significantly reduce the harm caused."
+  },
+  {
+    q: "According to Australia's eSafety Commissioner, what is the FIRST recommended step if you are being cyberbullied?",
+    options: [
+      "Immediately respond to the bully's messages to stand up for yourself",
+      "Delete all your social media accounts permanently",
+      "Block the person, save evidence, and report to the platform and a trusted adult",
+      "Post publicly about what is happening to get community support"
+    ],
+    correct: 2,
+    explanation: "The eSafety Commissioner recommends blocking the bully to stop further contact, documenting evidence before anything is deleted, and reporting to the platform and a trusted adult such as a parent, teacher, or school counsellor."
+  },
+  {
+    q: "Doxxing refers to which of the following cyberbullying behaviours?",
+    options: [
+      "Sending threatening messages through gaming platforms",
+      "Publicly posting someone's private personal information without their consent",
+      "Repeatedly logging into someone else's account without permission",
+      "Making negative comments on a public figure's social media posts"
+    ],
+    correct: 1,
+    explanation: "Doxxing involves exposing and publishing someone's private details — such as home address, phone number, or personal photos — online without their consent. It is illegal in many jurisdictions and can put victims in serious danger."
+  },
+  {
+    q: "Which of the following BEST describes the psychological impact of cyberbullying on victims?",
+    options: [
+      "It rarely causes lasting harm because online interactions are not real",
+      "Victims typically recover within a few days without any support",
+      "It can lead to anxiety, depression, social withdrawal, and in severe cases, self-harm",
+      "The impact is the same regardless of age, gender, or the nature of the bullying"
+    ],
+    correct: 2,
+    explanation: "Research consistently shows that cyberbullying can cause significant and long-lasting psychological harm, including depression, anxiety, lowered academic performance, and social isolation. Early intervention and support are critical."
+  },
+  {
+    q: "Why can cyberbullying be MORE harmful than traditional face-to-face bullying?",
+    options: [
+      "Because it always involves more people",
+      "Because it only occurs in school hours",
+      "Because harmful content can reach a wide audience quickly, follow victims into their homes, and remain online permanently",
+      "Because cyberbullies never face any consequences for their actions"
+    ],
+    correct: 2,
+    explanation: "Unlike face-to-face bullying, cyberbullying can reach victims 24/7 through their devices, be seen by large audiences, and leave a permanent digital record. Victims cannot easily escape by leaving a physical location."
+  },
+  {
+    q: "What does it mean to be an 'upstander' when you witness cyberbullying?",
+    options: [
+      "To stand by and watch without getting involved to avoid conflict",
+      "To join in with the bullying group so you are not targeted yourself",
+      "To take positive action to support the target and report or challenge the behaviour",
+      "To take screenshots and share them on your own story to warn others"
+    ],
+    correct: 2,
+    explanation: "An upstander is someone who actively supports a target of bullying by checking in with them, reporting the behaviour, refusing to engage with harmful content, and encouraging others to act ethically. Upstanders are a powerful force against cyberbullying."
+  }
+];
+
+let currentQ = 0;
+let quizScore = 0;
+let answered = false;
+
+function renderQuiz() {
+  const q = quizQuestions[currentQ];
+  const letters = ['A', 'B', 'C', 'D'];
+
+  document.getElementById('quizApp').innerHTML = `
+    <div class="quiz-header-bar">
+      <span class="quiz-q-count">Question ${currentQ + 1} of ${quizQuestions.length}</span>
+      <span class="quiz-score-live">Score: ${quizScore}/${currentQ}</span>
+    </div>
+    <div class="progress-bar-bg" style="margin-bottom:2rem;">
+      <div class="progress-bar-fill" style="width:${(currentQ/quizQuestions.length)*100}%"></div>
+    </div>
+    <div class="quiz-question-card">
+      <div class="quiz-q-num">Question ${currentQ + 1}</div>
+      <h3>${q.q}</h3>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-opt" onclick="selectAnswer(${i})" id="opt-${i}">
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="quiz-explanation" id="quizExp">${q.explanation}</div>
+      <button class="quiz-next" id="quizNext" onclick="nextQuestion()">
+        ${currentQ < quizQuestions.length - 1 ? 'Next Question →' : 'See Final Score →'}
+      </button>
+    </div>
+  `;
+  answered = false;
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const q = quizQuestions[currentQ];
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+
+  if (i === q.correct) {
+    document.getElementById(`opt-${i}`).classList.add('correct');
+    quizScore++;
+  } else {
+    document.getElementById(`opt-${i}`).classList.add('wrong');
+    document.getElementById(`opt-${q.correct}`).classList.add('correct');
+  }
+
+  document.getElementById('quizExp').classList.add('show');
+  document.getElementById('quizNext').classList.add('show');
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizQuestions.length) {
+    showQuizResults();
+  } else {
+    renderQuiz();
+  }
+}
+
+function showQuizResults() {
+  const pct = Math.round((quizScore / quizQuestions.length) * 100);
+  let grade, msg;
+  if (pct >= 85) { grade = '🏆'; msg = "Exceptional! You have a strong grasp of cyberbullying concepts. You are well-equipped to be an upstander in your community."; }
+  else if (pct >= 70) { grade = '🌟'; msg = "Great work! You understand the key ideas. Review any questions you found difficult using the resources above."; }
+  else if (pct >= 50) { grade = '📘'; msg = "A solid effort. Some concepts need a bit more attention — revisit the video and resources and try again."; }
+  else { grade = '💪'; msg = "Keep going! Cyberbullying can be complex. Revisit the lesson content and resources, then try the quiz again."; }
+
+  document.getElementById('quizApp').innerHTML = `
+    <div class="quiz-question-card quiz-results">
+      <div class="grade">${grade}</div>
+      <h3>${quizScore} / ${quizQuestions.length} Correct</h3>
+      <p style="font-size:1.2rem;font-weight:600;color:var(--teal);margin-bottom:0.5rem;">${pct}%</p>
+      <p>${msg}</p>
+      <button class="quiz-retake" onclick="currentQ=0;quizScore=0;renderQuiz();">Retake Quiz</button>
+    </div>
+  `;
+}
+
+renderQuiz();
+</script>
+
+<!-- VIDEO MODAL -->
+<div id="videoModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;background:rgba(0,0,0,0.9);align-items:center;justify-content:center;padding:2rem;box-sizing:border-box;" aria-modal="true" role="dialog">
+  <div style="position:relative;width:100%;max-width:900px;" onclick="event.stopPropagation()">
+    <!-- 16:9 ratio wrapper -->
+    <div style="position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.8);">
+      <iframe id="videoIframe" src="" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; fullscreen" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+    </div>
+    <button id="videoCloseBtn" aria-label="Close video" style="position:absolute;top:-1rem;right:-1rem;background:var(--teal);border:none;color:#000;font-size:1.1rem;font-weight:700;width:2.2rem;height:2.2rem;border-radius:50%;cursor:pointer;line-height:1;z-index:10;">✕</button>
+  </div>
+</div>
+<script>
+(function(){
+  var modal = document.getElementById('videoModal');
+  var iframe = document.getElementById('videoIframe');
+  var closeBtn = document.getElementById('videoCloseBtn');
+  var YT_SRC = 'https://www.youtube.com/embed/xjPbAUr5afQ?autoplay=1&rel=0&modestbranding=1';
+
+  function openVideoModal(){
+    iframe.src = YT_SRC;
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeVideoModal(){
+    modal.style.display = 'none';
+    iframe.src = '';
+    document.body.style.overflow = '';
+  }
+
+  closeBtn.addEventListener('click', closeVideoModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeVideoModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeVideoModal(); });
+
+  // expose for onclick in HTML
+  window.openVideoModal = openVideoModal;
+  window.closeVideoModal = closeVideoModal;
+})();
+</script>
+
+<script>
+/* ── SOURCE PROTECTION ── */
+(function(){
+  // Disable right-click context menu
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  // Block common keyboard shortcuts for view-source / devtools
+  document.addEventListener('keydown', function(e){
+    // Ctrl+U (view source), Ctrl+S (save), Ctrl+Shift+I/J/C (devtools), F12
+    if(
+      (e.ctrlKey && (e.key==='u' || e.key==='U')) ||
+      (e.ctrlKey && (e.key==='s' || e.key==='S')) ||
+      (e.ctrlKey && e.shiftKey && ['i','I','j','J','c','C'].includes(e.key)) ||
+      e.key === 'F12'
+    ){
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  // Detect devtools open via window size difference
+  var threshold = 160;
+  function devToolsCheck(){
+    if(
+      window.outerWidth - window.innerWidth > threshold ||
+      window.outerHeight - window.innerHeight > threshold
+    ){
+      document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0d1b2a;flex-direction:column;gap:1rem;"><p style=\"color:#2ec4b6;font-family:sans-serif;font-size:1.2rem;font-weight:700;\">This page is protected.</p><p style=\"color:#aaa;font-family:sans-serif;font-size:0.9rem;\">Please close developer tools to continue.</p></div>';
+    }
+  }
+  setInterval(devToolsCheck, 1000);
+
+  // Text selection and drag allowed (for screenshot compatibility)
+})();
+</script>
+</body>
+</html>
